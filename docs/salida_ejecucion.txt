@@ -1,0 +1,17 @@
+=== Atención y Seguimiento de Solicitudes — Demostración Inyección de Dependencias ===
+
+--- 1. Servicio ensamblado con notificación por CORREO ---
+   [Correo] Para Ana Torres: Su solicitud SOL-0001 fue registrada.
+   [Correo] Para Ana Torres: Su solicitud SOL-0001 ahora está en estado EN_ATENCION.
+
+--- 2. El MISMO servicio, otra implementación inyectada (SMS) ---
+   [SMS] SOL-0002: Su solicitud SOL-0002 fue registrada.
+   [SMS] SOL-0002: Su solicitud SOL-0002 ahora está en estado RESUELTA.
+
+--- 3. Folio inexistente ---
+cambiarEstado("SOL-9999") -> false (sin notificación)
+
+--- 4. Las dependencias son obligatorias ---
+Error controlado: El repositorio es obligatorio
+
+El servicio nunca usó 'new' sobre sus dependencias: las recibió desde fuera.
